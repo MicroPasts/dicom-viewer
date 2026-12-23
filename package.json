@@ -1,0 +1,88 @@
+{
+  "name": "@micropasts/dicom-viewer",
+  "version": "0.1.0",
+  "description": "Shadow DOM archaeological, osteological, and museum DICOM CT viewer web component and React library",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "browserslist": [
+    "defaults"
+  ],
+  "main": "./dist/dicom-viewer.umd.cjs",
+  "module": "./dist/dicom-viewer.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/dicom-viewer.js",
+      "require": "./dist/dicom-viewer.umd.cjs"
+    },
+    "./web-component": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/dicom-viewer.js"
+    }
+  },
+  "files": [
+    "dist",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.docs.config.js",
+    "build": "vite build",
+    "build:docs": "vite build --config vite.docs.config.js",
+    "preview:docs": "vite preview --config vite.docs.config.js",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dicom",
+    "archaeology",
+    "osteology",
+    "museum",
+    "ct-scan",
+    "web-component",
+    "shadow-dom",
+    "vtkjs",
+    "mpr",
+    "micropasts",
+    "cultural-heritage"
+  ],
+  "author": "MicroPasts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/micropasts/dicom-viewer.git"
+  },
+  "homepage": "https://micropasts.github.io/dicom-viewer/",
+  "bugs": {
+    "url": "https://github.com/micropasts/dicom-viewer/issues"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "dependencies": {
+    "@kitware/vtk.js": "^32.0.0",
+    "dicom-parser": "^1.8.21",
+    "fflate": "^0.8.2",
+    "jpeg-lossless-decoder-js": "^2.1.2",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^3.4.16",
+    "vite": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
+  }
+}
