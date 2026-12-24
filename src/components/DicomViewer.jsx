@@ -66,6 +66,8 @@ export function DicomViewer({
   const [annotations, setAnnotations] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
   const [exportError, setExportError] = useState(null);
+  const [syncMpr, setSyncMpr] = useState(false);
+  const [mprOrientation, setMprOrientation] = useState(null);
 
   const fileInputRef = useRef(null);
   const rootRef = useRef(null);
@@ -152,6 +154,8 @@ export function DicomViewer({
   const handleReset = useCallback(() => {
     resetWindowLevel();
     setRotation(0);
+    setSyncMpr(false);
+    setMprOrientation(null);
     setResetSignal((s) => s + 1);
     if (volume) {
       const center = volume.dimensions.map((d) => Math.floor(d / 2));
@@ -273,7 +277,7 @@ export function DicomViewer({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       aria-label="MicroPasts Archaeological DICOM Viewer"
-      className={`${isDark ? 'dark' : ''} relative flex h-full w-full min-h-[420px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 text-slate-900 shadow-sm outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 ${className}`}
+      className={`${isDark ? 'dark' : ''} relative flex w-full min-h-[420px] md:h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 text-slate-900 shadow-sm outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 ${className}`}
     >
       {/* Hidden local file picker */}
       <input
@@ -331,11 +335,11 @@ export function DicomViewer({
       )}
 
       {/* Main Content Area */}
-      <div className="relative flex flex-1 min-h-0 overflow-hidden">
+      <div className="relative flex flex-1 flex-col md:flex-row md:min-h-0 md:overflow-hidden">
         {/* Viewports */}
-        <div className="relative flex-1 min-w-0 min-h-0">
+        <div className="relative flex-1 min-w-0 md:min-h-0 md:overflow-hidden">
           {!volume && !loading && (
-            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-950">
+            <div className="flex h-full min-h-[360px] w-full flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-950">
               <div className="max-w-md rounded-2xl border border-dashed border-slate-300 bg-white/80 p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
                   <UploadCloud className="h-6 w-6" aria-hidden="true" />
@@ -371,7 +375,7 @@ export function DicomViewer({
           )}
 
           {volume && layout === 'single' && (
-            <div className="h-full w-full">
+            <div className="h-[420px] sm:h-[500px] md:h-full w-full min-w-0 min-h-0 overflow-hidden">
               <Viewport2D
                 plane="axial"
                 volume={volume}
@@ -393,28 +397,117 @@ export function DicomViewer({
           )}
 
           {volume && layout === 'mpr' && (
-            <div className="grid h-full w-full grid-cols-1 gap-px bg-slate-800 md:grid-cols-2">
-              <div className="h-full min-h-[200px]">
-                <Viewport2D
-                  plane="axial"
-                  volume={volume}
-                  vtkImageData={vtkImageData}
-                  crosshair={crosshair}
-                  onCrosshairChange={handleCrosshairChange}
-                  ww={ww}
-                  wl={wl}
-                  inverted={inverted}
-                  rotation={rotation}
-                  resetSignal={resetSignal}
-                  activeTool={activeTool}
-                  onAdjustWindowLevel={adjustWindowLevel}
-                  annotations={annotations}
-                  onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
-                  showCrosshairs={true}
-                />
+            <div className="dicom-scroll h-full w-full overflow-y-auto bg-slate-950 md:overflow-hidden">
+              <div className="grid min-h-full w-full min-w-0 grid-cols-1 gap-px bg-slate-800 md:h-full md:min-h-0 md:grid-cols-2">
+                <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
+                  <Viewport2D
+                    plane="axial"
+                    volume={volume}
+                    vtkImageData={vtkImageData}
+                    crosshair={crosshair}
+                    onCrosshairChange={handleCrosshairChange}
+                    ww={ww}
+                    wl={wl}
+                    inverted={inverted}
+                    rotation={rotation}
+                    resetSignal={resetSignal}
+                    activeTool={activeTool}
+                    onAdjustWindowLevel={adjustWindowLevel}
+                    annotations={annotations}
+                    onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
+                    showCrosshairs={true}
+                  />
+                </div>
+                <div className="grid min-w-0 grid-cols-1 gap-px bg-slate-800 md:h-full md:min-h-0 md:grid-rows-2">
+                  <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
+                    <Viewport2D
+                      plane="sagittal"
+                      volume={volume}
+                      vtkImageData={vtkImageData}
+                      crosshair={crosshair}
+                      onCrosshairChange={handleCrosshairChange}
+                      ww={ww}
+                      wl={wl}
+                      inverted={inverted}
+                      rotation={rotation}
+                      resetSignal={resetSignal}
+                      activeTool={activeTool}
+                      onAdjustWindowLevel={adjustWindowLevel}
+                      annotations={annotations}
+                      onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
+                      showCrosshairs={true}
+                    />
+                  </div>
+                  <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
+                    <Viewport2D
+                      plane="coronal"
+                      volume={volume}
+                      vtkImageData={vtkImageData}
+                      crosshair={crosshair}
+                      onCrosshairChange={handleCrosshairChange}
+                      ww={ww}
+                      wl={wl}
+                      inverted={inverted}
+                      rotation={rotation}
+                      resetSignal={resetSignal}
+                      activeTool={activeTool}
+                      onAdjustWindowLevel={adjustWindowLevel}
+                      annotations={annotations}
+                      onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
+                      showCrosshairs={true}
+                    />
+                  </div>
+                </div>
               </div>
-              <div className="grid h-full grid-rows-2 gap-px bg-slate-800">
-                <div className="min-h-[140px]">
+            </div>
+          )}
+
+          {volume && layout === 'mpr-3d' && (
+            <div className="dicom-scroll h-full w-full overflow-y-auto bg-slate-950 md:overflow-hidden">
+              <div className="grid min-h-full w-full min-w-0 grid-cols-1 gap-px bg-slate-800 md:h-full md:min-h-0 md:grid-cols-2 md:grid-rows-2">
+                <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
+                  <Viewport2D
+                    plane="axial"
+                    volume={volume}
+                    vtkImageData={vtkImageData}
+                    crosshair={crosshair}
+                    onCrosshairChange={handleCrosshairChange}
+                    ww={ww}
+                    wl={wl}
+                    inverted={inverted}
+                    rotation={rotation}
+                    resetSignal={resetSignal}
+                    activeTool={activeTool}
+                    onAdjustWindowLevel={adjustWindowLevel}
+                    annotations={annotations}
+                    onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
+                    showCrosshairs={true}
+                    mprOrientation={syncMpr ? mprOrientation : null}
+                  />
+                </div>
+                <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
+                  <Suspense
+                    fallback={
+                      <div className="flex h-full w-full items-center justify-center bg-slate-950 text-xs text-slate-400">
+                        Loading 3D Volume Renderer...
+                      </div>
+                    }
+                  >
+                    <Viewport3D
+                      volume={volume}
+                      vtkImageData={vtkImageData}
+                      activePreset={activePreset}
+                      resetSignal={resetSignal}
+                      syncMpr={syncMpr}
+                      onSyncMprChange={(enabled) => {
+                        setSyncMpr(enabled);
+                        if (!enabled) setMprOrientation(null);
+                      }}
+                      onOrientationChange={setMprOrientation}
+                    />
+                  </Suspense>
+                </div>
+                <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
                   <Viewport2D
                     plane="sagittal"
                     volume={volume}
@@ -431,9 +524,10 @@ export function DicomViewer({
                     annotations={annotations}
                     onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
                     showCrosshairs={true}
+                    mprOrientation={syncMpr ? mprOrientation : null}
                   />
                 </div>
-                <div className="min-h-[140px]">
+                <div className="h-[260px] sm:h-[300px] min-w-0 overflow-hidden md:h-full md:min-h-0">
                   <Viewport2D
                     plane="coronal"
                     volume={volume}
@@ -450,86 +544,9 @@ export function DicomViewer({
                     annotations={annotations}
                     onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
                     showCrosshairs={true}
+                    mprOrientation={syncMpr ? mprOrientation : null}
                   />
                 </div>
-              </div>
-            </div>
-          )}
-
-          {volume && layout === 'mpr-3d' && (
-            <div className="grid h-full w-full grid-cols-1 grid-rows-2 gap-px bg-slate-800 md:grid-cols-2">
-              <div className="min-h-[180px]">
-                <Viewport2D
-                  plane="axial"
-                  volume={volume}
-                  vtkImageData={vtkImageData}
-                  crosshair={crosshair}
-                  onCrosshairChange={handleCrosshairChange}
-                  ww={ww}
-                  wl={wl}
-                  inverted={inverted}
-                  rotation={rotation}
-                  resetSignal={resetSignal}
-                  activeTool={activeTool}
-                  onAdjustWindowLevel={adjustWindowLevel}
-                  annotations={annotations}
-                  onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
-                  showCrosshairs={true}
-                />
-              </div>
-              <div className="min-h-[180px]">
-                <Suspense
-                  fallback={
-                    <div className="flex h-full w-full items-center justify-center bg-slate-950 text-xs text-slate-400">
-                      Loading 3D Volume Renderer...
-                    </div>
-                  }
-                >
-                  <Viewport3D
-                    volume={volume}
-                    vtkImageData={vtkImageData}
-                    activePreset={activePreset}
-                    resetSignal={resetSignal}
-                  />
-                </Suspense>
-              </div>
-              <div className="min-h-[180px]">
-                <Viewport2D
-                  plane="sagittal"
-                  volume={volume}
-                  vtkImageData={vtkImageData}
-                  crosshair={crosshair}
-                  onCrosshairChange={handleCrosshairChange}
-                  ww={ww}
-                  wl={wl}
-                  inverted={inverted}
-                  rotation={rotation}
-                  resetSignal={resetSignal}
-                  activeTool={activeTool}
-                  onAdjustWindowLevel={adjustWindowLevel}
-                  annotations={annotations}
-                  onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
-                  showCrosshairs={true}
-                />
-              </div>
-              <div className="min-h-[180px]">
-                <Viewport2D
-                  plane="coronal"
-                  volume={volume}
-                  vtkImageData={vtkImageData}
-                  crosshair={crosshair}
-                  onCrosshairChange={handleCrosshairChange}
-                  ww={ww}
-                  wl={wl}
-                  inverted={inverted}
-                  rotation={rotation}
-                  resetSignal={resetSignal}
-                  activeTool={activeTool}
-                  onAdjustWindowLevel={adjustWindowLevel}
-                  annotations={annotations}
-                  onAddAnnotation={(a) => setAnnotations((prev) => [...prev, a])}
-                  showCrosshairs={true}
-                />
               </div>
             </div>
           )}

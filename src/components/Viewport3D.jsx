@@ -5,8 +5,21 @@ import vtkVolumeMapper from '@kitware/vtk.js/Rendering/Core/VolumeMapper';
 import vtkColorTransferFunction from '@kitware/vtk.js/Rendering/Core/ColorTransferFunction';
 import vtkPiecewiseFunction from '@kitware/vtk.js/Common/DataModel/PiecewiseFunction';
 import vtkPlane from '@kitware/vtk.js/Common/DataModel/Plane';
-import { Scissors } from 'lucide-react';
+import { Scissors, Compass } from 'lucide-react';
 import { resolvePreset } from '../utils/presets';
+
+function normalizeVec(v) {
+  const len = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / len, v[1] / len, v[2] / len];
+}
+
+function crossVec(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+}
 
 const CLIP_AXES = [
   { id: 'off', label: 'Off', normal: null, idx: -1 },
@@ -20,11 +33,28 @@ export function Viewport3D({
   vtkImageData,
   activePreset = 'bone',
   resetSignal = 0,
+  syncMpr = false,
+  onSyncMprChange,
+  onOrientationChange,
 }) {
   const containerRef = useRef(null);
   const vtkRef = useRef(null);
   const [clipAxis, setClipAxis] = useState('off');
   const [clipPos, setClipPos] = useState(50); // 0 - 100 %
+  const syncMprRef = useRef(syncMpr);
+  const onOrientationChangeRef = useRef(onOrientationChange);
+  syncMprRef.current = syncMpr;
+  onOrientationChangeRef.current = onOrientationChange;
+
+  const emitCameraOrientation = (renderer) => {
+    if (!renderer || !syncMprRef.current) return;
+    const cam = renderer.getActiveCamera();
+    const forward = normalizeVec(cam.getDirectionOfProjection());
+    const rawUp = normalizeVec(cam.getViewUp());
+    const right = normalizeVec(crossVec(forward, rawUp));
+    const up = normalizeVec(crossVec(right, forward));
+    onOrientationChangeRef.current?.({ right, up, forward });
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -62,6 +92,10 @@ export function Viewport3D({
 
     renderer.addVolume(actor);
 
+    const cameraSub = renderer.getActiveCamera().onModified(() => {
+      emitCameraOrientation(renderer);
+    });
+
     const ro = new ResizeObserver(() => {
       grw.resize();
     });
@@ -71,6 +105,7 @@ export function Viewport3D({
 
     return () => {
       ro.disconnect();
+      cameraSub.unsubscribe();
       grw.delete();
       vtkRef.current = null;
     };
@@ -148,6 +183,13 @@ export function Viewport3D({
     ctx.renderWindow.render();
   }, [clipAxis, clipPos, vtkImageData]);
 
+  // Emit orientation immediately when syncMpr is toggled on
+  useEffect(() => {
+    if (syncMpr && vtkRef.current?.renderer) {
+      emitCameraOrientation(vtkRef.current.renderer);
+    }
+  }, [syncMpr]);
+
   // Reset camera & clipping
   useEffect(() => {
     if (resetSignal === 0) return;
@@ -207,6 +249,21 @@ export function Viewport3D({
             </span>
           </>
         )}
+
+        <button
+          type="button"
+          onClick={() => onSyncMprChange?.(!syncMpr)}
+          title="Sync 3D rotation to Axial/Sagittal/Coronal oblique MPR angles"
+          aria-pressed={syncMpr}
+          className={`ml-auto inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-500 ${
+            syncMpr
+              ? 'border-amber-500/60 bg-amber-500/20 text-amber-300'
+              : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'
+          }`}
+        >
+          <Compass className="h-3 w-3" aria-hidden="true" />
+          <span>Sync MPR</span>
+        </button>
       </div>
     </div>
   );

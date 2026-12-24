@@ -13,7 +13,10 @@ import {
   ArrowRight,
   Copy,
   Check,
+  ExternalLink,
+  Database,
 } from 'lucide-react';
+import viewerScreenshot from '../assets/viewer-screenshot.png';
 
 const FEATURES = [
   {
@@ -132,6 +135,85 @@ export function HomePage({ onNavigate }) {
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
+            </div>
+          </div>
+
+          {/* Viewer Screenshot Preview */}
+          <figure className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 shadow-2xl shadow-black/50">
+            <button
+              type="button"
+              onClick={() => onNavigate('#/viewer')}
+              className="group relative block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              aria-label="Open interactive full-screen DICOM viewer"
+            >
+              <img
+                src={viewerScreenshot}
+                alt="MicroPasts DICOM Viewer displaying Axial, Sagittal, Coronal MPR slices and 3D Ceramic volume rendering of a Roman amphora CT scan"
+                className="block w-full h-auto"
+              />
+            </button>
+            <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 bg-slate-900/90 px-4 py-2.5 text-xs text-slate-400">
+              <span>
+                Multi-planar reconstruction (Axial, Sagittal, Coronal) and real-time 3D volume rendering with archaeological presets.
+              </span>
+              <button
+                type="button"
+                onClick={() => onNavigate('#/viewer')}
+                className="inline-flex items-center gap-1 font-medium text-amber-400 hover:text-amber-300"
+              >
+                Try live viewer
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Open Archaeological CT Dataset */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-amber-500/25 bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 p-6 sm:p-7">
+          <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400">
+                <Database className="h-4 w-4" aria-hidden="true" />
+                <span>Try With Real Museum CT Data</span>
+              </div>
+              <h2 className="mt-2 text-lg font-bold text-white">
+                MAET Egyptology Collection CT Scan Dataset
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                Download open-access archaeological DICOM CT scans from Zenodo and drag-and-drop the{' '}
+                <code className="font-mono text-amber-300">.dcm</code> folder or{' '}
+                <code className="font-mono text-amber-300">.zip</code> archive directly into the viewer—all
+                processing stays 100% local in your browser.
+              </p>
+
+              <blockquote className="mt-4 rounded-lg border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-300">
+                <span className="font-semibold text-slate-200">Citation: </span>
+                Chasan, R., &amp; Cesarani, F. (2026).{' '}
+                <em>MAET Egyptology collection CT scan dataset</em> [Dataset]. Zenodo.{' '}
+                <a
+                  href="https://doi.org/10.5281/zenodo.18934236"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-400 underline decoration-amber-400/40 underline-offset-2 hover:text-amber-300"
+                >
+                  https://doi.org/10.5281/zenodo.18934236
+                </a>
+              </blockquote>
+            </div>
+
+            <div className="shrink-0">
+              <a
+                href="https://zenodo.org/records/18934236"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-amber-500"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Download CT Dataset (Zenodo)</span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

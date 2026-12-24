@@ -86,7 +86,7 @@ export function MetadataPanel({ volume, onClose }) {
   return (
     <aside
       aria-label="DICOM Metadata and Heritage Paradata"
-      className="flex h-full w-80 shrink-0 flex-col border-l border-slate-200 bg-white/95 text-slate-900 dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100"
+      className="flex w-full shrink-0 flex-col border-t border-slate-200 bg-white/95 text-slate-900 dark:border-slate-800 dark:bg-slate-900/95 dark:text-slate-100 md:h-full md:w-80 md:border-l md:border-t-0"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 dark:border-slate-800">

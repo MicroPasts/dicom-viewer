@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import vtkGenericRenderWindow from '@kitware/vtk.js/Rendering/Misc/GenericRenderWindow';
 import vtkImageMapper from '@kitware/vtk.js/Rendering/Core/ImageMapper';
+import vtkImageResliceMapper from '@kitware/vtk.js/Rendering/Core/ImageResliceMapper';
 import vtkImageSlice from '@kitware/vtk.js/Rendering/Core/ImageSlice';
 import vtkInteractorStyleImage from '@kitware/vtk.js/Interaction/Style/InteractorStyleImage';
 import vtkColorTransferFunction from '@kitware/vtk.js/Rendering/Core/ColorTransferFunction';
 import vtkCoordinate from '@kitware/vtk.js/Rendering/Core/Coordinate';
+import vtkPlane from '@kitware/vtk.js/Common/DataModel/Plane';
 import { SlicingMode } from '@kitware/vtk.js/Rendering/Core/ImageMapper/Constants';
 
 const PLANE_CONFIG = {
@@ -50,6 +52,7 @@ export function Viewport2D({
   annotations = [],
   onAddAnnotation,
   showCrosshairs = true,
+  mprOrientation = null,
 }) {
   const containerRef = useRef(null);
   const vtkRef = useRef(null);
@@ -61,6 +64,19 @@ export function Viewport2D({
   const cfg = PLANE_CONFIG[plane] || PLANE_CONFIG.axial;
   const maxSlice = Math.max(0, (volume?.dimensions?.[cfg.axisIndex] ?? 1) - 1);
   const currentSlice = Math.min(maxSlice, Math.max(0, crosshair?.[cfg.axisIndex] ?? 0));
+
+  const getActiveVectors = useCallback(() => {
+    if (!mprOrientation) {
+      return { direction: cfg.direction, viewUp: cfg.viewUp };
+    }
+    if (plane === 'axial') {
+      return { direction: mprOrientation.forward, viewUp: mprOrientation.up };
+    }
+    if (plane === 'sagittal') {
+      return { direction: mprOrientation.right, viewUp: mprOrientation.up };
+    }
+    return { direction: mprOrientation.up, viewUp: mprOrientation.forward };
+  }, [mprOrientation, cfg, plane]);
 
   const setupCamera = useCallback(
     (renderer, imageData) => {
@@ -79,18 +95,19 @@ export function Viewport2D({
         10
       );
 
+      const { direction, viewUp } = getActiveVectors();
       camera.setParallelProjection(true);
       camera.setFocalPoint(...center);
       camera.setPosition(
-        center[0] - cfg.direction[0] * maxDim * 2,
-        center[1] - cfg.direction[1] * maxDim * 2,
-        center[2] - cfg.direction[2] * maxDim * 2
+        center[0] - direction[0] * maxDim * 2,
+        center[1] - direction[1] * maxDim * 2,
+        center[2] - direction[2] * maxDim * 2
       );
-      camera.setViewUp(...cfg.viewUp);
+      camera.setViewUp(...viewUp);
       renderer.resetCamera(bounds);
-      camera.zoom(1.12);
+      camera.zoom(0.96);
     },
-    [cfg]
+    [getActiveVectors]
   );
 
   // Initialize VTK GenericRenderWindow once per viewport mount
@@ -115,6 +132,10 @@ export function Viewport2D({
     const mapper = vtkImageMapper.newInstance();
     mapper.setSlicingMode(cfg.mode);
 
+    const reslicePlane = vtkPlane.newInstance();
+    const resliceMapper = vtkImageResliceMapper.newInstance();
+    resliceMapper.setSlicePlane(reslicePlane);
+
     const sliceActor = vtkImageSlice.newInstance();
     sliceActor.setMapper(mapper);
     renderer.addViewProp(sliceActor);
@@ -125,11 +146,24 @@ export function Viewport2D({
 
     const ro = new ResizeObserver(() => {
       grw.resize();
+      if (vtkRef.current?.mapper?.getInputData()) {
+        setupCamera(renderer, vtkRef.current.mapper.getInputData());
+      }
+      renderWindow.render();
       setOverlayTick((t) => t + 1);
     });
     ro.observe(container);
 
-    vtkRef.current = { grw, renderer, renderWindow, mapper, sliceActor, style };
+    vtkRef.current = {
+      grw,
+      renderer,
+      renderWindow,
+      mapper,
+      resliceMapper,
+      reslicePlane,
+      sliceActor,
+      style,
+    };
 
     return () => {
       ro.disconnect();
@@ -146,19 +180,43 @@ export function Viewport2D({
 
     ctx.mapper.setInputData(vtkImageData);
     ctx.mapper.setSlicingMode(cfg.mode);
+    ctx.resliceMapper.setInputData(vtkImageData);
     setupCamera(ctx.renderer, vtkImageData);
     ctx.renderWindow.render();
     setOverlayTick((t) => t + 1);
   }, [vtkImageData, cfg.mode, setupCamera]);
 
-  // Update slice index
+  // Update slice index or oblique reslice plane from 3D rotation
   useEffect(() => {
     const ctx = vtkRef.current;
-    if (!ctx || !vtkImageData) return;
-    ctx.mapper.setSlice(currentSlice);
+    if (!ctx || !vtkImageData || !volume) return;
+
+    if (mprOrientation) {
+      const origin = volume.origin || [0, 0, 0];
+      const spacing = volume.spacing || [1, 1, 1];
+      const worldCross = [
+        origin[0] + (crosshair?.[0] ?? 0) * spacing[0],
+        origin[1] + (crosshair?.[1] ?? 0) * spacing[1],
+        origin[2] + (crosshair?.[2] ?? 0) * spacing[2],
+      ];
+      const { direction } = getActiveVectors();
+      ctx.reslicePlane.setOrigin(...worldCross);
+      ctx.reslicePlane.setNormal(...direction);
+      if (ctx.sliceActor.getMapper() !== ctx.resliceMapper) {
+        ctx.sliceActor.setMapper(ctx.resliceMapper);
+      }
+      setupCamera(ctx.renderer, vtkImageData);
+    } else {
+      if (ctx.sliceActor.getMapper() !== ctx.mapper) {
+        ctx.sliceActor.setMapper(ctx.mapper);
+        setupCamera(ctx.renderer, vtkImageData);
+      }
+      ctx.mapper.setSlice(currentSlice);
+    }
+
     ctx.renderWindow.render();
     setOverlayTick((t) => t + 1);
-  }, [currentSlice, vtkImageData]);
+  }, [currentSlice, vtkImageData, volume, crosshair, mprOrientation, getActiveVectors, setupCamera]);
 
   // Update Window / Level & Invert
   useEffect(() => {

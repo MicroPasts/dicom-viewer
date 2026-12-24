@@ -105,7 +105,7 @@ export function ExamplePage() {
           </div>
         </div>
 
-        <div className="h-[640px] w-full">
+        <div className="min-h-[640px] md:h-[640px] w-full">
           <micropasts-dicom-viewer
             ref={viewerRef}
             src="synthetic://amphora"
@@ -113,6 +113,7 @@ export function ExamplePage() {
             layout={layout}
             preset={preset}
             show-metadata={String(showMetadata)}
+            className="block w-full md:h-full"
           />
         </div>
 
