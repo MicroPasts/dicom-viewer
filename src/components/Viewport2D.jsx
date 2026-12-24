@@ -634,7 +634,7 @@ export function Viewport2D({
               updated[cfg.axisIndex] = next;
               onCrosshairChange?.(updated);
             }}
-            className="h-1 flex-1 cursor-pointer accent-amber-500"
+            className="h-1 flex-1 cursor-pointer accent-indigo-400"
           />
         </div>
       )}

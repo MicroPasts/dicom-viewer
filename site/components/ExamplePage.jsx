@@ -3,13 +3,17 @@ import { ARCHAEOLOGICAL_PRESETS } from '@micropasts/dicom-viewer';
 import { ApiReference } from './ApiReference';
 import { CodeExamples } from './CodeExamples';
 
-export function ExamplePage() {
-  const [theme, setTheme] = useState('dark');
+export function ExamplePage({ siteDark = false }) {
+  const [theme, setTheme] = useState(siteDark ? 'dark' : 'light');
   const [layout, setLayout] = useState('mpr-3d');
   const [preset, setPreset] = useState('ceramic');
   const [showMetadata, setShowMetadata] = useState(false);
   const [lastEvent, setLastEvent] = useState('Waiting for viewer...');
   const viewerRef = useRef(null);
+
+  useEffect(() => {
+    setTheme(siteDark ? 'dark' : 'light');
+  }, [siteDark]);
 
   useEffect(() => {
     const el = viewerRef.current;
@@ -50,11 +54,17 @@ export function ExamplePage() {
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-white">Example Configuration &amp; Playground</h1>
-            <p className="mt-1 text-xs text-slate-400">
+            <div className="flex items-center gap-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#4338ca] dark:text-[#a5b4fc]">
+              <span className="h-px w-6 bg-[#4338ca] dark:bg-[#a5b4fc]" aria-hidden="true" />
+              <span>Interactive Playground</span>
+            </div>
+            <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0f172a] dark:text-[#f1f5f9]">
+              Example Configuration &amp; Playground
+            </h1>
+            <p className="mt-1 text-xs text-[#475569] dark:text-[#cbd5e1]">
               Loaded with a procedural Roman-era amphora CT scan. Drag and drop your own{' '}
-              <code className="font-mono">.dcm</code> files, folder, or{' '}
-              <code className="font-mono">.zip</code> anytime.
+              <code className="font-mono text-[#94621e] dark:text-[#f0c77e]">.dcm</code> files, folder, or{' '}
+              <code className="font-mono text-[#94621e] dark:text-[#f0c77e]">.zip</code> anytime.
             </p>
           </div>
 
@@ -64,7 +74,7 @@ export function ExamplePage() {
               aria-label="Demo Theme"
               value={theme}
               onChange={(e) => setTheme(e.target.value)}
-              className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200"
+              className="rounded-[3px] border border-[#e2e8f0] bg-white px-2.5 py-1.5 text-[#0f172a] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#f1f5f9]"
             >
               <option value="dark">Theme: Dark</option>
               <option value="light">Theme: Light</option>
@@ -75,7 +85,7 @@ export function ExamplePage() {
               aria-label="Demo Layout"
               value={layout}
               onChange={(e) => setLayout(e.target.value)}
-              className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200"
+              className="rounded-[3px] border border-[#e2e8f0] bg-white px-2.5 py-1.5 text-[#0f172a] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#f1f5f9]"
             >
               <option value="single">Layout: Single</option>
               <option value="mpr">Layout: MPR</option>
@@ -86,7 +96,7 @@ export function ExamplePage() {
               aria-label="Demo Material Preset"
               value={preset}
               onChange={(e) => setPreset(e.target.value)}
-              className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200"
+              className="rounded-[3px] border border-[#e2e8f0] bg-white px-2.5 py-1.5 text-[#0f172a] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#f1f5f9]"
             >
               {ARCHAEOLOGICAL_PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -98,7 +108,7 @@ export function ExamplePage() {
             <button
               type="button"
               onClick={() => setShowMetadata((s) => !s)}
-              className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-200 hover:bg-slate-800"
+              className="rounded-[3px] border border-[#e2e8f0] bg-white px-2.5 py-1.5 font-medium text-[#0f172a] hover:bg-[#f1f5f9] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#f1f5f9] dark:hover:bg-[#1e293b]"
             >
               {showMetadata ? 'Hide Metadata' : 'Show Metadata'}
             </button>
@@ -117,9 +127,9 @@ export function ExamplePage() {
           />
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900/60 px-3 py-2 font-mono text-[11px] text-slate-400">
+        <div className="flex items-center justify-between border border-[#e2e8f0] bg-white px-3 py-2 font-mono text-[11px] text-[#475569] dark:border-[#1e293b] dark:bg-[#0f172a] dark:text-[#cbd5e1]">
           <span>DOM Event Stream: {lastEvent}</span>
-          <span className="text-slate-500">ShadowRoot: open</span>
+          <span className="text-[#64748b] dark:text-[#a7b5ca]">ShadowRoot: open</span>
         </div>
       </section>
 

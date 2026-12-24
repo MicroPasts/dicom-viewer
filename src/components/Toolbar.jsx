@@ -106,7 +106,7 @@ export function Toolbar({
       {/* Left: Brand + File Actions + Layout */}
       <div className="flex flex-wrap items-center gap-1.5">
         <div className="mr-1 flex items-center gap-1.5 pr-2 border-r border-slate-200 dark:border-slate-800">
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold text-xs">
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#4338ca] text-white dark:bg-indigo-500/20 dark:text-indigo-300 font-bold text-xs">
             μP
           </span>
           <span className="hidden sm:inline text-xs font-semibold tracking-tight text-slate-700 dark:text-slate-200">
@@ -119,9 +119,9 @@ export function Toolbar({
           onClick={onOpenFiles}
           title="Open local DICOM files or ZIP"
           aria-label="Open local DICOM files or ZIP"
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
         >
-          <FolderOpen className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <FolderOpen className="h-3.5 w-3.5 text-[#4338ca] dark:text-indigo-400" aria-hidden="true" />
           <span>Open</span>
         </button>
 
@@ -131,7 +131,7 @@ export function Toolbar({
             onClick={onLoadSample}
             title="Load procedural Roman Amphora CT sample"
             aria-label="Load sample CT scan"
-            className="inline-flex items-center gap-1.5 rounded-md bg-amber-600 px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#4338ca] px-2.5 py-1 text-xs font-medium text-white shadow-sm hover:bg-[#312e81] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Sample CT</span>
@@ -155,9 +155,9 @@ export function Toolbar({
                 title={item.label}
                 aria-label={item.label}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                className={`inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                   active
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-amber-400'
+                    ? 'bg-white text-[#4338ca] shadow-sm dark:bg-slate-800 dark:text-indigo-300'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
@@ -219,9 +219,9 @@ export function Toolbar({
                   title={tool.label}
                   aria-label={tool.label}
                   aria-pressed={active}
-                  className={`rounded p-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                  className={`rounded p-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     active
-                      ? 'bg-white text-amber-600 shadow-sm dark:bg-slate-800 dark:text-amber-400'
+                      ? 'bg-white text-[#4338ca] shadow-sm dark:bg-slate-800 dark:text-indigo-300'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -269,9 +269,9 @@ export function Toolbar({
                   title={`${preset.label} (Key ${preset.key}) — ${preset.description}`}
                   aria-label={`Preset: ${preset.label}`}
                   aria-pressed={active}
-                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     active
-                      ? 'bg-amber-600 text-white shadow-sm'
+                      ? 'bg-[#4338ca] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                   }`}
                 >
@@ -297,9 +297,9 @@ export function Toolbar({
               title="Invert grayscale"
               aria-label="Invert grayscale"
               aria-pressed={inverted}
-              className={`rounded-md p-1.5 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+              className={`rounded-md p-1.5 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 inverted
-                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                  ? 'bg-indigo-500/15 text-[#4338ca] dark:text-indigo-300'
                   : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -333,9 +333,9 @@ export function Toolbar({
               title="Toggle Metadata & Paradata (M)"
               aria-label="Toggle metadata panel"
               aria-expanded={showMetadata}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 showMetadata
-                  ? 'bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-amber-400'
+                  ? 'bg-[#eef2ff] text-[#4338ca] dark:bg-slate-800 dark:text-indigo-300'
                   : 'text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
@@ -353,7 +353,7 @@ export function Toolbar({
                 aria-expanded={exportOpen}
                 className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                <Download className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Download className="h-3.5 w-3.5 text-[#4338ca] dark:text-indigo-400" aria-hidden="true" />
                 <span className="hidden lg:inline">Export 3D</span>
                 <ChevronDown className="h-3 w-3 opacity-70" aria-hidden="true" />
               </button>
@@ -367,7 +367,7 @@ export function Toolbar({
                   <div className="mb-2 border-b border-slate-200 pb-2 dark:border-slate-800">
                     <div className="flex items-center justify-between text-[11px] font-medium text-slate-700 dark:text-slate-300">
                       <span>Isosurface Threshold</span>
-                      <span className="font-mono text-amber-600 dark:text-amber-400">
+                      <span className="font-mono text-[#94621e] dark:text-[#f0c77e]">
                         {Math.round(isoValue)} HU
                       </span>
                     </div>
@@ -378,7 +378,7 @@ export function Toolbar({
                       value={Math.round(isoValue)}
                       aria-label="3D Export Isosurface HU Threshold"
                       onChange={(e) => setIsoValue(Number(e.target.value))}
-                      className="mt-1.5 h-1.5 w-full cursor-pointer accent-amber-500"
+                      className="mt-1.5 h-1.5 w-full cursor-pointer accent-indigo-500"
                     />
                   </div>
 

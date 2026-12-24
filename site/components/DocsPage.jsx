@@ -31,7 +31,7 @@ function renderInline(text) {
       tokens.push(
         <code
           key={key++}
-          className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[12px] text-amber-300"
+          className="rounded bg-[#f1f5f9] px-1.5 py-0.5 font-mono text-[12px] text-[#94621e] dark:bg-[#1e293b] dark:text-[#f0c77e]"
         >
           {token.slice(1, -1)}
         </code>
@@ -46,7 +46,7 @@ function renderInline(text) {
             href={m[2]}
             target={isExternal ? '_blank' : undefined}
             rel={isExternal ? 'noreferrer' : undefined}
-            className="text-amber-400 underline decoration-amber-500/40 underline-offset-2 hover:text-amber-300"
+            className="text-[#4338ca] underline decoration-[#4338ca]/40 underline-offset-2 hover:text-[#94621e] dark:text-[#a5b4fc] dark:hover:text-[#f0c77e]"
           >
             {m[1]}
           </a>
@@ -54,13 +54,13 @@ function renderInline(text) {
       }
     } else if (token.startsWith('**')) {
       tokens.push(
-        <strong key={key++} className="font-semibold text-white">
+        <strong key={key++} className="font-semibold text-[#0f172a] dark:text-[#f1f5f9]">
           {token.slice(2, -2)}
         </strong>
       );
     } else if (token.startsWith('*')) {
       tokens.push(
-        <em key={key++} className="italic text-slate-200">
+        <em key={key++} className="italic text-[#475569] dark:text-[#cbd5e1]">
           {token.slice(1, -1)}
         </em>
       );
@@ -80,19 +80,19 @@ function DocsCodeBlock({ lang, code }) {
   };
 
   return (
-    <div className="my-4 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-      <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-1.5">
-        <span className="font-mono text-[11px] uppercase text-slate-400">{lang || 'text'}</span>
+    <div className="my-4 overflow-hidden border border-[#e2e8f0] bg-white dark:border-[#1e293b] dark:bg-[#0f172a]">
+      <div className="flex items-center justify-between border-b border-[#e2e8f0] bg-[#f8fafc] px-3.5 py-1.5 dark:border-[#1e293b] dark:bg-[#020617]/60">
+        <span className="font-mono text-[11px] uppercase text-[#64748b] dark:text-[#a7b5ca]">{lang || 'text'}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] text-slate-400 hover:bg-slate-800 hover:text-white"
+          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] text-[#475569] hover:bg-[#e2e8f0] hover:text-[#0f172a] dark:text-[#cbd5e1] dark:hover:bg-[#1e293b] dark:hover:text-white"
         >
-          {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+          {copied ? <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
           {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-slate-200">
+      <pre className="overflow-x-auto bg-[#f1f5f9]/70 p-4 font-mono text-xs leading-relaxed text-[#0f172a] dark:bg-[#020617]/70 dark:text-[#cbd5e1]">
         <code>{code}</code>
       </pre>
     </div>
@@ -210,10 +210,10 @@ export function DocsPage() {
       {/* Sticky TOC Sidebar */}
       <aside className="hidden w-60 shrink-0 lg:block">
         <div className="sticky top-20 space-y-2">
-          <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4338ca] dark:text-[#a5b4fc]">
             Documentation (README.md)
           </div>
-          <nav className="space-y-1 border-l border-slate-800 pl-3 text-xs">
+          <nav className="space-y-1 border-l border-[#e2e8f0] pl-3 text-xs dark:border-[#1e293b]">
             {toc.map((item) => (
               <a
                 key={item.id}
@@ -222,7 +222,7 @@ export function DocsPage() {
                   e.preventDefault();
                   document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className={`block py-1 text-slate-400 hover:text-amber-300 ${
+                className={`block py-1 text-[#475569] hover:text-[#94621e] dark:text-[#a7b5ca] dark:hover:text-[#f0c77e] ${
                   item.level === 3 ? 'pl-3 text-[11px]' : ''
                 }`}
               >
@@ -234,15 +234,15 @@ export function DocsPage() {
       </aside>
 
       {/* Rendered Markdown Content */}
-      <article className="min-w-0 flex-1 space-y-4 text-sm leading-relaxed text-slate-300">
+      <article className="min-w-0 flex-1 space-y-4 text-sm leading-relaxed text-[#475569] dark:text-[#cbd5e1]">
         {blocks.map((b, idx) => {
           if (b.type === 'hr') {
-            return <hr key={idx} className="my-8 border-slate-800" />;
+            return <hr key={idx} className="my-8 border-[#e2e8f0] dark:border-[#1e293b]" />;
           }
           if (b.type === 'heading') {
             if (b.level === 1) {
               return (
-                <h1 key={idx} id={b.id} className="text-3xl font-extrabold tracking-tight text-white">
+                <h1 key={idx} id={b.id} className="font-display text-3xl font-extrabold tracking-tight text-[#0f172a] dark:text-[#f1f5f9]">
                   {renderInline(b.text)}
                 </h1>
               );
@@ -252,14 +252,14 @@ export function DocsPage() {
                 <h2
                   key={idx}
                   id={b.id}
-                  className="pt-4 text-xl font-bold tracking-tight text-white"
+                  className="font-display pt-4 text-xl font-bold tracking-tight text-[#0f172a] dark:text-[#f1f5f9]"
                 >
                   {renderInline(b.text)}
                 </h2>
               );
             }
             return (
-              <h3 key={idx} id={b.id} className="pt-2 text-base font-semibold text-amber-300">
+              <h3 key={idx} id={b.id} className="font-display pt-2 text-base font-semibold text-[#4338ca] dark:text-[#a5b4fc]">
                 {renderInline(b.text)}
               </h3>
             );
@@ -271,10 +271,10 @@ export function DocsPage() {
             return (
               <div
                 key={idx}
-                className="my-4 overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60"
+                className="my-4 overflow-x-auto border border-[#e2e8f0] bg-white dark:border-[#1e293b] dark:bg-[#0f172a]"
               >
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-800 bg-slate-900 text-slate-300">
+                  <thead className="border-b border-[#e2e8f0] bg-[#f8fafc] text-[#0f172a] dark:border-[#1e293b] dark:bg-[#020617]/60 dark:text-[#f1f5f9]">
                     <tr>
                       {b.headers.map((h, hi) => (
                         <th key={hi} className="px-4 py-2.5 font-semibold">
@@ -283,11 +283,11 @@ export function DocsPage() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80">
+                  <tbody className="divide-y divide-[#e2e8f0] dark:divide-[#1e293b]">
                     {b.rows.map((row, ri) => (
                       <tr key={ri}>
                         {row.map((cell, ci) => (
-                          <td key={ci} className="px-4 py-2.5 text-slate-300">
+                          <td key={ci} className="px-4 py-2.5 text-[#475569] dark:text-[#cbd5e1]">
                             {renderInline(cell)}
                           </td>
                         ))}

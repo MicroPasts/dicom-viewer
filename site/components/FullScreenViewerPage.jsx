@@ -1,11 +1,11 @@
 import React from 'react';
 
-export function FullScreenViewerPage() {
+export function FullScreenViewerPage({ siteDark = true }) {
   return (
-    <div className="min-h-[calc(100vh-3rem)] md:h-[calc(100vh-3rem)] w-full bg-slate-950 p-2">
+    <div className="min-h-[calc(100vh-3.5rem)] md:h-[calc(100vh-3.5rem)] w-full bg-[#f8fafc] p-2 dark:bg-[#020617]">
       <micropasts-dicom-viewer
         src="synthetic://amphora"
-        theme="dark"
+        theme={siteDark ? 'dark' : 'light'}
         layout="mpr-3d"
         preset="ceramic"
         show-metadata="false"

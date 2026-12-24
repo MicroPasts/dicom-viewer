@@ -255,9 +255,9 @@ export function Viewport3D({
           onClick={() => onSyncMprChange?.(!syncMpr)}
           title="Sync 3D rotation to Axial/Sagittal/Coronal oblique MPR angles"
           aria-pressed={syncMpr}
-          className={`ml-auto inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-500 ${
+          className={`ml-auto inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 ${
             syncMpr
-              ? 'border-amber-500/60 bg-amber-500/20 text-amber-300'
+              ? 'border-indigo-400/60 bg-indigo-500/20 text-indigo-300'
               : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700'
           }`}
         >

@@ -296,7 +296,11 @@ export function DicomViewer({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       aria-label="MicroPasts Archaeological DICOM Viewer"
-      className={`${isDark ? 'dark' : ''} relative flex w-full min-h-[420px] md:h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-100 text-slate-900 shadow-sm outline-none dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100 ${className}`}
+      className={`${
+        isDark
+          ? 'dark border-slate-800 bg-slate-950 text-slate-100'
+          : 'border-slate-200 bg-slate-50 text-slate-900'
+      } relative flex w-full min-h-[420px] md:h-full flex-col overflow-hidden rounded-xl border shadow-sm outline-none ${className}`}
     >
       {/* Hidden local file picker */}
       <input
@@ -362,22 +366,22 @@ export function DicomViewer({
           {!volume && !loading && (
             <div className="flex h-full min-h-[360px] w-full flex-col items-center justify-center p-6 text-center bg-slate-50 dark:bg-slate-950">
               <div className="max-w-md rounded-2xl border border-dashed border-slate-300 bg-white/80 p-8 shadow-sm dark:border-slate-700 dark:bg-slate-900/70">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#eef2ff] text-[#4338ca] dark:bg-indigo-500/15 dark:text-indigo-300">
                   <UploadCloud className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Drop Archaeological DICOM Series
                 </h2>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  Drag and drop local <code className="font-mono text-amber-600 dark:text-amber-400">.dcm</code>{' '}
-                  slices, a scan folder, or a <code className="font-mono text-amber-600 dark:text-amber-400">.zip</code>{' '}
+                  Drag and drop local <code className="font-mono text-[#94621e] dark:text-[#f0c77e]">.dcm</code>{' '}
+                  slices, a scan folder, or a <code className="font-mono text-[#94621e] dark:text-[#f0c77e]">.zip</code>{' '}
                   archive. Processed 100% client-side with zero server upload.
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <FolderOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     Choose Files
@@ -385,7 +389,7 @@ export function DicomViewer({
                   <button
                     type="button"
                     onClick={() => loadSynthetic('amphora')}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-medium text-white shadow-sm hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#4338ca] px-3.5 py-2 text-xs font-medium text-white shadow-sm hover:bg-[#312e81] focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                   >
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                     Load Sample Amphora CT
@@ -576,12 +580,12 @@ export function DicomViewer({
           {/* Loading Overlay */}
           {loading && (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/75 backdrop-blur-sm text-slate-100">
-              <Loader2 className="h-7 w-7 animate-spin text-amber-400" aria-hidden="true" />
+              <Loader2 className="h-7 w-7 animate-spin text-indigo-400" aria-hidden="true" />
               <p className="mt-3 text-xs font-medium">{progress.stage || 'Loading DICOM...'}</p>
               {progress.total > 1 && (
                 <div className="mt-2 h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
                   <div
-                    className="h-full bg-amber-500 transition-all duration-150"
+                    className="h-full bg-indigo-500 transition-all duration-150"
                     style={{
                       width: `${Math.min(100, Math.round((progress.loaded / progress.total) * 100))}%`,
                     }}
@@ -593,7 +597,7 @@ export function DicomViewer({
 
           {/* Drag & Drop Overlay */}
           {isDragging && (
-            <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center border-2 border-dashed border-amber-400 bg-slate-950/80 backdrop-blur-sm text-amber-300">
+            <div className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center border-2 border-dashed border-indigo-400 bg-slate-950/80 backdrop-blur-sm text-indigo-300">
               <UploadCloud className="h-10 w-10" aria-hidden="true" />
               <p className="mt-2 text-sm font-semibold">Drop DICOM files, folder, or ZIP</p>
             </div>

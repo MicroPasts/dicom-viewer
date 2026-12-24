@@ -194,8 +194,8 @@ export function MetadataPanel({ volume, onClose }) {
           </div>
         ) : (
           <div className="space-y-4 p-3 text-xs">
-            <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-slate-700 dark:text-slate-300">
-              <p className="font-semibold text-amber-700 dark:text-amber-400">
+            <div className="rounded-lg border border-indigo-500/20 bg-[#eef2ff] p-3 text-slate-700 dark:bg-indigo-500/10 dark:text-slate-300">
+              <p className="font-semibold text-[#4338ca] dark:text-indigo-300">
                 Heritage Paradata Record
               </p>
               <p className="mt-1 text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
@@ -315,7 +315,7 @@ export function MetadataPanel({ volume, onClose }) {
               }}
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
-              <Download className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#4338ca] dark:text-indigo-400" aria-hidden="true" />
               Export Linked Art JSON-LD
             </button>
           </div>
