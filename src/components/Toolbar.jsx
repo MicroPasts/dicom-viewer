@@ -32,15 +32,23 @@ const TOOLS = [
 ];
 
 const LAYOUTS = [
-  { id: 'single', label: 'Single Axial', icon: Square },
+  { id: 'single', label: 'Single Plane', icon: Square },
   { id: 'mpr', label: 'MPR (3-Plane)', icon: Columns3 },
   { id: 'mpr-3d', label: 'MPR + 3D Volume', icon: Box },
+];
+
+const SINGLE_PLANES = [
+  { id: 'axial', label: 'Axial', activeClass: 'bg-white text-amber-600 shadow-sm dark:bg-slate-800 dark:text-amber-400' },
+  { id: 'sagittal', label: 'Sagittal', activeClass: 'bg-white text-sky-600 shadow-sm dark:bg-slate-800 dark:text-sky-400' },
+  { id: 'coronal', label: 'Coronal', activeClass: 'bg-white text-emerald-600 shadow-sm dark:bg-slate-800 dark:text-emerald-400' },
 ];
 
 export function Toolbar({
   hasVolume,
   layout,
   onLayoutChange,
+  singlePlane = 'axial',
+  onSinglePlaneChange,
   activeTool,
   onToolChange,
   activePreset,
@@ -159,6 +167,36 @@ export function Toolbar({
             );
           })}
         </div>
+
+        {/* Single-Plane Selector (Axial / Sagittal / Coronal) */}
+        {layout === 'single' && (
+          <div
+            role="group"
+            aria-label="Single View Plane"
+            className="inline-flex items-center rounded-md border border-slate-200 bg-slate-100/80 p-0.5 dark:border-slate-800 dark:bg-slate-950/60"
+          >
+            {SINGLE_PLANES.map((p) => {
+              const active = singlePlane === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => onSinglePlaneChange?.(p.id)}
+                  title={`View ${p.label} plane`}
+                  aria-label={`${p.label} view`}
+                  aria-pressed={active}
+                  className={`rounded px-2 py-1 text-[11px] font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                    active
+                      ? p.activeClass
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Center: Interaction Tools + Presets */}

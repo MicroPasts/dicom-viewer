@@ -59,6 +59,7 @@ export function DicomViewer({
       : true
   );
   const [layout, setLayout] = useState(initialLayout);
+  const [singlePlane, setSinglePlane] = useState('axial');
   const [showMetadata, setShowMetadata] = useState(Boolean(initialShowMetadata));
   const [activeTool, setActiveTool] = useState('pan');
   const [rotation, setRotation] = useState(0);
@@ -217,16 +218,34 @@ export function DicomViewer({
         }
       } else if (volume && (e.key === 'ArrowUp' || key === 'k')) {
         e.preventDefault();
-        const maxZ = volume.dimensions[2] - 1;
-        const nextZ = Math.min(maxZ, crosshair[2] + 1);
-        handleCrosshairChange([crosshair[0], crosshair[1], nextZ]);
+        const axis =
+          layout === 'single'
+            ? singlePlane === 'sagittal'
+              ? 0
+              : singlePlane === 'coronal'
+                ? 1
+                : 2
+            : 2;
+        const maxIdx = volume.dimensions[axis] - 1;
+        const next = [...crosshair];
+        next[axis] = Math.min(maxIdx, crosshair[axis] + 1);
+        handleCrosshairChange(next);
       } else if (volume && (e.key === 'ArrowDown' || key === 'j')) {
         e.preventDefault();
-        const nextZ = Math.max(0, crosshair[2] - 1);
-        handleCrosshairChange([crosshair[0], crosshair[1], nextZ]);
+        const axis =
+          layout === 'single'
+            ? singlePlane === 'sagittal'
+              ? 0
+              : singlePlane === 'coronal'
+                ? 1
+                : 2
+            : 2;
+        const next = [...crosshair];
+        next[axis] = Math.max(0, crosshair[axis] - 1);
+        handleCrosshairChange(next);
       }
     },
-    [handleReset, applyPreset, volume, crosshair, handleCrosshairChange]
+    [handleReset, applyPreset, volume, crosshair, handleCrosshairChange, layout, singlePlane]
   );
 
   // Drag and drop handlers (supports files, folders, and ZIPs)
@@ -299,6 +318,8 @@ export function DicomViewer({
         hasVolume={Boolean(volume)}
         layout={layout}
         onLayoutChange={setLayout}
+        singlePlane={singlePlane}
+        onSinglePlaneChange={setSinglePlane}
         activeTool={activeTool}
         onToolChange={setActiveTool}
         activePreset={activePreset}
@@ -377,7 +398,8 @@ export function DicomViewer({
           {volume && layout === 'single' && (
             <div className="h-[420px] sm:h-[500px] md:h-full w-full min-w-0 min-h-0 overflow-hidden">
               <Viewport2D
-                plane="axial"
+                key={singlePlane}
+                plane={singlePlane}
                 volume={volume}
                 vtkImageData={vtkImageData}
                 crosshair={crosshair}
