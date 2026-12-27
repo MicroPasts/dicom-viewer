@@ -54,11 +54,11 @@
   "author": "MicroPasts",
   "repository": {
     "type": "git",
-    "url": "https://github.com/micropasts/dicom-viewer.git"
+    "url": "https://github.com/MicroPasts/dicom-viewer.git"
   },
-  "homepage": "https://micropasts.github.io/dicom-viewer/",
+  "homepage": "https://MicroPasts.github.io/dicom-viewer/",
   "bugs": {
-    "url": "https://github.com/micropasts/dicom-viewer/issues"
+    "url": "https://github.com/MicroPasts/dicom-viewer/issues"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
