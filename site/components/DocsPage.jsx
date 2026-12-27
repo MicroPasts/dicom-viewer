@@ -16,7 +16,7 @@ function renderInline(text) {
   let remaining = text;
   let key = 0;
 
-  const pattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/;
+  const pattern = /(\[!\[[^\]]*\]\([^)]+\)\]\([^)]+\)|!\[[^\]]*\]\([^)]+\)|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/;
   while (remaining.length > 0) {
     const match = remaining.match(pattern);
     if (!match) {
@@ -27,7 +27,30 @@ function renderInline(text) {
       tokens.push(remaining.slice(0, match.index));
     }
     const token = match[0];
-    if (token.startsWith('`')) {
+    if (token.startsWith('[![')) {
+      const m = token.match(/^\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^)]+)\)$/);
+      if (m) {
+        const isExternal = m[3].startsWith('http');
+        tokens.push(
+          <a
+            key={key++}
+            href={m[3]}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noreferrer' : undefined}
+            className="mr-1.5 inline-block align-middle"
+          >
+            <img src={m[2]} alt={m[1]} className="inline-block h-5" />
+          </a>
+        );
+      }
+    } else if (token.startsWith('![')) {
+      const m = token.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (m) {
+        tokens.push(
+          <img key={key++} src={m[2]} alt={m[1]} className="my-2 inline-block max-w-full" />
+        );
+      }
+    } else if (token.startsWith('`')) {
       tokens.push(
         <code
           key={key++}

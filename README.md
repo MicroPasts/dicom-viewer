@@ -1,5 +1,13 @@
 # `@micropasts/dicom-viewer`
 
+[![CI](https://github.com/micropasts/dicom-viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/micropasts/dicom-viewer/actions/workflows/ci.yml)
+[![Publish](https://github.com/micropasts/dicom-viewer/actions/workflows/publish.yml/badge.svg)](https://github.com/micropasts/dicom-viewer/actions/workflows/publish.yml)
+[![npm version](https://img.shields.io/npm/v/%40micropasts%2Fdicom-viewer)](https://www.npmjs.com/package/@micropasts/dicom-viewer)
+[![npm downloads](https://img.shields.io/npm/dm/%40micropasts%2Fdicom-viewer)](https://www.npmjs.com/package/@micropasts/dicom-viewer)
+[![GitHub release](https://img.shields.io/github/v/release/micropasts/dicom-viewer)](https://github.com/micropasts/dicom-viewer/releases)
+[![License](https://img.shields.io/github/license/micropasts/dicom-viewer)](https://github.com/micropasts/dicom-viewer/blob/main/LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-GitHub%20Pages-4338ca)](https://micropasts.github.io/dicom-viewer/)
+
 A modular, zero-backend, open-source DICOM CT viewer web component (`<micropasts-dicom-viewer>`) and React library tailored for **archaeological, osteological, and museum CT scan datasets** (mummies, skeletal remains, ceramic inclusions, metal artifacts, geological cores).
 
 Follows the architectural conventions and UI design language of [`micropasts/glb-viewer`](https://github.com/micropasts/glb-viewer).
