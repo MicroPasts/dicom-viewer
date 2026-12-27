@@ -1,6 +1,6 @@
 {
   "name": "@micropasts/dicom-viewer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shadow DOM archaeological, osteological, and museum DICOM CT viewer web component and React library",
   "license": "MIT",
   "publishConfig": {
